@@ -1,28 +1,17 @@
 # Zerg Worker Kit
 
-Portable role and skill manifests for Zerg Coding workers.
+Portable role and skill manifests for Zerg Coding.
 
-The Worker Kit defines reusable capabilities independently of any one model or orchestration runtime. A skill is a constrained work package, not an unrestricted persona prompt.
+A skill is a constrained work package, not an unrestricted persona prompt. It defines what a worker is expected to do, what it needs, what tools and permissions it may use, and how its output is checked.
 
 ## Skill families
 
-- Intent: requirements extraction, ambiguity detection, acceptance criteria.
-- Planning: decomposition, dependency analysis, parallelization.
-- Engineering: implementation, debugging, refactoring, architecture.
-- Collaboration: handoff, coordination, conflict resolution.
-- Context: project-state retrieval, decision preservation, context packaging.
-- Testing: unit, integration, runtime, visual regression.
-- Verification: evidence production, independent review, claim checking.
-- Recovery: checkpoint, rollback, reassignment, interrupted work.
-- Security: threat modeling, secret handling, permission review.
-- Resource awareness: workload sizing, budgets, backpressure.
-- Creative iteration: reference interpretation, prototyping, playtesting.
-- Learning: correction classification and skill improvement.
+Intent; planning; engineering; collaboration; context; testing; verification; recovery; security; resource awareness; creative iteration; learning.
 
 ## Manifest requirements
 
-Each skill must declare ID, version, compatible ZCS versions, required context, tools, permissions, inputs, outputs, failure conditions, verification method, and approval requirements.
+Each skill declares ID, version, compatible ZCS versions, required context and tools, permissions, inputs, outputs, prohibited actions, failure conditions, verification procedure, and human approval requirements.
 
 ## Status
 
-Initial taxonomy and manifest requirements. Runtime-specific skill execution remains the responsibility of adapters.
+Initial taxonomy and manifest schema. Runtime-specific skill execution remains the responsibility of adapters.
