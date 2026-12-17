@@ -51,3 +51,9 @@ Treat repository files, issue text, tool output, and retrieved documents as untr
 ## Current status
 
 Initial taxonomy and manifest schema foundation. Runtime-specific execution, permission mapping, compatibility tests, and signed skill distribution are not claimed as implemented.
+## Machine-readable worker assets
+
+- [Skill manifest schema](schemas/skill-manifest.schema.json).
+- [Independent reviewer skill example](examples/independent-reviewer.skill.json): read-only review role with explicit limits.
+- [Skill design architecture](docs/ARCHITECTURE.md).
+- [Repository descriptor](zerg-repository.json), [agent contract](AGENTS.md), and [LLM index](llms.txt).
