@@ -1,0 +1,31 @@
+{
+  "schema_version": "0.1.0",
+  "evidence_id": "00000000-0000-4000-8000-000000000001",
+  "subject_worker_id": "example-worker-not-real",
+  "subject_principal_type": "agent",
+  "skill_id": "zerg.skill.independent-reviewer",
+  "evidence_state": "CLAIMED",
+  "evidence_kind": "TASK_RESULT",
+  "scope": {
+    "capabilities": ["review.read-only", "evidence.citation"]
+  },
+  "issued_at": "2026-12-31T00:00:00Z",
+  "expires_at": null,
+  "issuer_id": "example-issuer-not-real",
+  "issuer_principal_type": "service",
+  "reviewer_id": null,
+  "reviewed_at": null,
+  "dispute_reason": null,
+  "revoked_at": null,
+  "revocation_reason": null,
+  "source": {
+    "evidence_uri": "urn:example:not-real-evidence",
+    "task_contract_id": null,
+    "source_commit": null,
+    "artifact_sha256": null,
+    "test_run_uri": null,
+    "review_record_id": null
+  },
+  "privacy_classification": "PUBLIC",
+  "notes": "Synthetic schema fixture only. Not a real worker, task, credential, qualification, or evidence record."
+}
