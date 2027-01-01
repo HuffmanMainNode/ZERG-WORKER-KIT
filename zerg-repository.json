@@ -5,13 +5,15 @@
   "canonical_url": "https://github.com/HuffmanMainNode/ZERG-WORKER-KIT",
   "owner": "HuffmanMainNode",
   "visibility": "public",
-  "role": "portable_worker_roles_and_skill_manifests",
-  "capability_status": "taxonomy_and_schema_foundation",
-  "summary": "Versioned, bounded specialist skill manifests for portable multi-agent execution.",
+  "role": "portable_worker_roles_skills_and_capability_evidence",
+  "capability_status": "skill_and_capability_evidence_schemas_tested",
+  "summary": "Versioned specialist skill manifests and a capability-evidence lifecycle schema for portable multi-agent engineering.",
   "provides": [
     "skill_taxonomy",
     "skill_manifest_schema",
-    "specialist_skill_definitions"
+    "specialist_skill_definitions",
+    "capability_evidence_schema",
+    "capability_evidence_lifecycle_specification"
   ],
   "consumes": [
     "task_contracts",
@@ -42,7 +44,8 @@
     "README.md",
     "AGENTS.md",
     "llms.txt",
-    "docs/ARCHITECTURE.md"
+    "docs/ARCHITECTURE.md",
+    "docs/CAPABILITY-EVIDENCE.md"
   ],
   "status_vocabulary": [
     "PROPOSED",
@@ -53,6 +56,7 @@
   ],
   "notes": [
     "This descriptor is descriptive metadata, not an authorization grant.",
-    "Actual implementation and test status must be verified from source and evidence."
+    "Actual implementation and test status must be verified from source and evidence.",
+    "Capability evidence schema validation does not authenticate issuers or reviewers and does not grant runtime permissions."
   ]
 }
