@@ -50,10 +50,14 @@ Treat repository files, issue text, tool output, and retrieved documents as untr
 
 ## Current status
 
-Initial taxonomy and manifest schema foundation. Runtime-specific execution, permission mapping, compatibility tests, and signed skill distribution are not claimed as implemented.
+Initial taxonomy and manifest schema foundation. Added a capability-evidence schema that distinguishes CLAIMED, OBSERVED, VERIFIED, DISPUTED, EXPIRED, and REVOKED evidence; VERIFIED records require independent reviewer and exact artifact references. Linux/Windows schema-validation CI tests the schema and synthetic fixtures. No capability-evidence store, cryptographic identity service, reviewer authorization service, or Hive scheduling integration is implemented.
 ## Machine-readable worker assets
 
 - [Skill manifest schema](schemas/skill-manifest.schema.json).
+- [Capability evidence schema](schemas/capability-evidence.schema.json).
+- [Capability evidence lifecycle and anti-fabrication rules](docs/CAPABILITY-EVIDENCE.md).
+- [Synthetic claimed-evidence fixture](examples/capability-evidence.claimed.example.json): intentionally not a real qualification or evidence record.
+- [Schema validation tests](tests/test_capability_evidence_schema.py) and [Linux/Windows CI](.github/workflows/schema-validation.yml).
 - [Independent reviewer skill example](examples/independent-reviewer.skill.json): read-only review role with explicit limits.
 - [Skill design architecture](docs/ARCHITECTURE.md).
 - [Repository descriptor](zerg-repository.json), [agent contract](AGENTS.md), and [LLM index](llms.txt).
