@@ -23,6 +23,9 @@ This file is the repository-level operating contract for AI coding agents and au
 - Preserve provenance, uncertainty, and known limitations.
 - Do not invent telemetry, test results, implementation status, benchmarks, or security guarantees.
 - Separate a worker's CLAIMED output from OBSERVED evidence and independent VERIFIED results.
+- Treat capability declarations as discovery metadata, not proof of competence or authorization.
+- VERIFIED capability evidence must reference an exact artifact digest, review record, reviewer, and review timestamp; schema validity does not authenticate the reviewer.
+- Preserve DISPUTED, EXPIRED, and REVOKED evidence states and their reasons; do not silently promote or erase evidence.
 - Treat consensus as coordination, not proof.
 - Add negative tests for denial, malformed input, cancellation, timeout, and boundary violations where relevant.
 - Document exact commands and outcomes only when actually executed.
@@ -41,4 +44,4 @@ This file is the repository-level operating contract for AI coding agents and au
 Report: files changed; interfaces/schemas affected; validation commands actually run; results; limitations; unresolved risks; and any follow-up requiring human approval. Never say a task is complete when only documentation or a plan was produced.
 
 ## Repository-specific focus
-Maintain portable, versioned skill and role manifests. Keep skills narrow, bounded, and testable. Declare allowed and prohibited actions, required context, outputs, failure modes, and verification. Prompt text is not a security boundary.
+Maintain portable, versioned skill and role manifests and capability-evidence schemas. Keep skills narrow, bounded, and testable. Declare allowed and prohibited actions, required context, outputs, failure modes, and verification. Prompt text is not a security boundary.
