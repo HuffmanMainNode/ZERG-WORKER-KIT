@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/HuffmanMainNode/ZERG-WORKER-KIT/main/schemas/capability-evidence.schema.json",
+  "title": "Zerg Worker Capability Evidence",
+  "description": "Evidence record for a worker capability. A declaration alone is not proof of competence or authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "subject_worker_id",
+    "subject_principal_type",
+    "skill_id",
+    "evidence_state",
+    "evidence_kind",
+    "issued_at",
+    "issuer_id",
+    "issuer_principal_type",
+    "source"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "evidence_id": { "type": "string", "format": "uuid" },
+    "subject_worker_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "subject_principal_type": { "enum": ["human", "agent", "service"] },
+    "skill_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "evidence_state": {
+      "enum": ["CLAIMED", "OBSERVED", "VERIFIED", "DISPUTED", "EXPIRED", "REVOKED"]
+    },
+    "evidence_kind": {
+      "enum": ["TASK_RESULT", "TEST_RUN", "CODE_REVIEW", "CERTIFICATION", "MAINTAINER_ATTESTATION"]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "capabilities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "repository": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 1 },
+        "task_class": { "type": "string", "minLength": 1 },
+        "environment": { "type": "string", "minLength": 1 }
+      },
+      "required": ["capabilities"]
+    },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "issuer_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "issuer_principal_type": { "enum": ["human", "agent", "service"] },
+    "reviewer_id": { "type": ["string", "null"], "minLength": 1, "maxLength": 160 },
+    "reviewed_at": { "type": ["string", "null"], "format": "date-time" },
+    "dispute_reason": { "type": ["string", "null"], "minLength": 1 },
+    "revoked_at": { "type": ["string", "null"], "format": "date-time" },
+    "revocation_reason": { "type": ["string", "null"], "minLength": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_uri": { "type": "string", "minLength": 1 },
+        "task_contract_id": { "type": ["string", "null"], "minLength": 1 },
+        "source_commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40,64}$" },
+        "artifact_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "test_run_uri": { "type": ["string", "null"], "minLength": 1 },
+        "review_record_id": { "type": ["string", "null"], "minLength": 1 }
+      },
+      "required": ["evidence_uri"]
+    },
+    "privacy_classification": {
+      "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"]
+    },
+    "notes": { "type": "string", "maxLength": 4000 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "evidence_state": { "const": "VERIFIED" } }, "required": ["evidence_state"] },
+      "then": {
+        "required": ["reviewer_id", "reviewed_at"],
+        "properties": {
+          "reviewer_id": { "type": "string", "minLength": 1 },
+          "reviewed_at": { "type": "string", "format": "date-time" },
+          "source": {
+            "type": "object",
+            "required": ["evidence_uri", "artifact_sha256", "review_record_id"]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "evidence_state": { "const": "DISPUTED" } }, "required": ["evidence_state"] },
+      "then": {
+        "required": ["dispute_reason"],
+        "properties": { "dispute_reason": { "type": "string", "minLength": 1 } }
+      }
+    },
+    {
+      "if": { "properties": { "evidence_state": { "const": "REVOKED" } }, "required": ["evidence_state"] },
+      "then": {
+        "required": ["revoked_at", "revocation_reason"],
+        "properties": {
+          "revoked_at": { "type": "string", "format": "date-time" },
+          "revocation_reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}
