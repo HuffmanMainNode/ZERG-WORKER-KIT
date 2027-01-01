@@ -9,7 +9,9 @@ This file is a compact navigation index for language models, coding agents, sear
 - README.md: skill taxonomy and manifest requirements
 - AGENTS.md: skill scope and safety rules
 - docs/ARCHITECTURE.md: skill model
+- docs/CAPABILITY-EVIDENCE.md: evidence states, reviewer independence, and anti-fabrication rules
 - schemas/skill-manifest.schema.json: manifest schema
+- schemas/capability-evidence.schema.json: capability evidence lifecycle schema
 - skills/: specialist skill definitions
 
 ## Repository interpretation rules
@@ -24,4 +26,8 @@ This file is a compact navigation index for language models, coding agents, sear
 
 ## Structured interfaces and examples
 - schemas/skill-manifest.schema.json
+- schemas/capability-evidence.schema.json
 - examples/independent-reviewer.skill.json
+- examples/capability-evidence.claimed.example.json (synthetic only)
+- tests/test_capability_evidence_schema.py
+- .github/workflows/schema-validation.yml
